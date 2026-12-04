@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf5ff">
+  <title>Happy birthday, Sanjula!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme:light; --sky:#eaf5ff; --blue:#245bb5; --deep:#14366e; --ink:#18345d; --line:#c7def5; --white:#fff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; min-height:100vh; background:var(--sky); color:var(--ink); font-family:'DM Sans',sans-serif; }
+    .page { min-height:100vh; padding:clamp(22px,5vw,64px); position:relative; overflow:hidden; }
+    .page::before,.page::after { content:""; position:absolute; border:1px solid #b8d6f2; border-radius:50%; pointer-events:none; }
+    .page::before { width:68vw;height:68vw;min-width:560px;min-height:560px;right:-28vw;top:-34vw; }
+    .page::after { width:56vw;height:56vw;min-width:440px;min-height:440px;left:-31vw;bottom:-36vw; }
+    main { width:min(1080px,100%); margin:auto; position:relative; z-index:1; }
+    .topline { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:clamp(38px,7vh,76px); color:#5076a9; font-size:.85rem; }
+    .sky-label { border:1px solid var(--line); border-radius:999px; padding:8px 14px; background:#ffffff77; white-space:nowrap; }
+    .hero { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(40px,8vw,100px); }
+    .copy { max-width:540px; }
+    .salute { color:var(--blue); font-size:.94rem; margin:0 0 18px; }
+    h1 { font:600 clamp(3.4rem,8vw,6.8rem)/.95 'Fraunces',serif; letter-spacing:-.055em; margin:0; color:var(--deep); }
+    h1 span { display:block; }
+    .birthday { margin:22px 0 0; color:var(--blue); font-size:1.08rem; font-weight:600; }
+    .note { margin:24px 0 0; max-width:410px; font-size:1rem; line-height:1.8; color:#486488; }
+    .primary-button, .nav-button { font:600 .96rem 'DM Sans',sans-serif; color:#fff; background:var(--blue); border:0; border-radius:999px; padding:14px 22px; cursor:pointer; box-shadow:0 8px 20px #245bb52a; transition:transform .2s,background .2s; }
+    .primary-button { margin-top:28px; }
+    button:hover { background:#194b9d; transform:translateY(-2px); }
+    button:focus-visible { outline:3px solid #7ba9df; outline-offset:4px; }
+    .photo-block { width:min(100%,410px); justify-self:center; }
+    .photo-frame { position:relative; }
+    .photo-frame::before { content:""; position:absolute; inset:16px -14px -15px 14px; border:1px solid #8db5e0; border-radius:48% 48% 42% 42%; transform:rotate(4deg); }
+    .main-photo { display:block; position:relative; width:100%; height:clamp(360px,43vw,510px); object-fit:cover; object-position:center 40%; border-radius:48% 48% 42% 42%; border:8px solid #fff; box-shadow:0 18px 48px #214f8320; background:#d2e8fa; }
+    .photo-caption { text-align:center; color:#5279a9; font-size:.84rem; margin:26px 0 0; min-height:1.25em; }
+    .gallery-tools { display:flex; justify-content:center; align-items:center; gap:16px; margin-top:18px; }
+    .nav-button { width:42px; height:42px; padding:0; font-size:1.3rem; line-height:1; }
+    .photo-count { color:#5279a9; font-size:.9rem; min-width:50px; text-align:center; }
+    .thumbs { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin-top:18px; }
+    .thumb { padding:0; width:43px; height:43px; border:2px solid transparent; border-radius:50%; overflow:hidden; cursor:pointer; background:transparent; box-shadow:none; }
+    .thumb img { width:100%; height:100%; display:block; object-fit:cover; }
+    .thumb[aria-current="true"] { border-color:var(--blue); box-shadow:0 0 0 3px #fff; }
+    .section { margin-top:clamp(90px,13vw,150px); }
+    .section-heading { max-width:560px; margin:0 auto 36px; text-align:center; }
+    .section-heading h2 { margin:0; color:var(--deep); font:600 clamp(2.2rem,5vw,3.6rem)/1 'Fraunces',serif; letter-spacing:-.035em; }
+    .section-heading p { color:#56749a; line-height:1.7; margin:14px auto 0; }
+    .facts { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .fact { padding:28px clamp(14px,3vw,38px); text-align:center; }
+    .fact + .fact { border-left:1px solid var(--line); }
+    .fact strong { display:block; color:var(--blue); font:600 clamp(1.5rem,3vw,2.25rem)/1.2 'Fraunces',serif; }
+    .fact span { display:block; margin-top:9px; color:#56749a; font-size:.9rem; line-height:1.55; }
+    .wish-section { text-align:center; margin:clamp(80px,12vw,135px) auto 0; max-width:680px; }
+    .wish-section h2 { color:var(--deep); font:600 clamp(2.3rem,5vw,3.8rem)/1 'Fraunces',serif; letter-spacing:-.035em; margin:0 0 25px; }
+    .message { max-width:550px; margin:24px auto 0; padding:0 16px; color:var(--deep); line-height:1.8; font:500 1.2rem/1.8 'Fraunces',serif; }
+    .message[hidden] { display:none; }
+    footer { text-align:center; margin-top:clamp(80px,11vw,120px); padding-bottom:10px; font-size:.8rem; color:#6b88aa; }
+    @media(max-width:720px) {
+      .page { padding:24px 22px 38px; }
+      .topline { margin-bottom:48px; }
+      .hero { grid-template-columns:1fr; gap:42px; }
+      .copy { text-align:center; margin:auto; }
+      .note { margin-left:auto; margin-right:auto; }
+      .photo-block { width:min(80vw,340px); }
+      .main-photo { height:clamp(340px,100vw,430px); }
+      .section { margin-top:90px; }
+    }
+    @media(max-width:480px) {
+      .topline { align-items:flex-start; font-size:.77rem; }
+      .sky-label { padding:7px 10px; }
+      .facts { grid-template-columns:1fr; }
+      .fact { padding:22px 15px; }
+      .fact + .fact { border-left:0; border-top:1px solid var(--line); }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main>
+      <div class="topline"><span>A little birthday page, just for you</span><span class="sky-label">☁ &nbsp; blue skies ahead</span></div>
+      <section class="hero" aria-labelledby="title">
+        <div class="copy">
+          <p class="salute">For our lovely Jhola</p>
+          <h1 id="title"><span>Happy</span><span>birthday,</span><span>Sanjula!</span></h1>
+          <p class="birthday">Here’s to 17 bright new chapters.</p>
+          <p class="note">You’re such a kind person to have around, and you make ordinary class days feel a little brighter. Hope this birthday brings you the same happiness you share with everyone else.</p>
+          <button class="primary-button" id="jump-button" type="button">See your photo moments</button>
+        </div>
+        <div class="photo-block" id="photo-gallery" aria-label="Photo gallery">
+          <div class="photo-frame"><img class="main-photo" id="main-photo" src="8.png" alt="Sanjula, photo 8 of 8"></div>
+          <p class="photo-caption" id="photo-caption" aria-live="polite">A bright day for a bright person ☀</p>
+          <div class="gallery-tools" aria-label="Photo controls">
+            <button class="nav-button" id="previous-photo" type="button" aria-label="Previous photo">‹</button>
+            <span class="photo-count" id="photo-count" aria-live="polite">8 / 8</span>
+            <button class="nav-button" id="next-photo" type="button" aria-label="Next photo">›</button>
+          </div>
+          <div class="thumbs" id="thumbnails" aria-label="Choose a photo"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="little-things">
+        <div class="section-heading">
+          <h2 id="little-things">A few lovely things about you</h2>
+          <p>The birthday spotlight belongs to someone who makes being a good friend look easy.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><strong>17</strong><span>A whole new year of adventures begins</span></div>
+          <div class="fact"><strong>Jhola</strong><span>A nickname for someone one of a kind</span></div>
+          <div class="fact"><strong>So kind</strong><span>The little things you do make a big difference</span></div>
+        </div>
+      </section>
+
+      <section class="wish-section" aria-labelledby="wish-title">
+        <h2 id="wish-title">One more thing…</h2>
+        <button class="primary-button" id="wish-button" type="button" aria-expanded="false" aria-controls="birthday-message">Open your birthday wish</button>
+        <p class="message" id="birthday-message" hidden>May 17 bring you new adventures, lots of laughter, good friends, and more happy memories than you can count. Keep being wonderfully you. Happy birthday, Jhola! 💙</p>
+      </section>
+      <footer>Made with a little blue and a lot of birthday cheer</footer>
+    </main>
+  </div>
+  <script>
+    const photos = [
+      { src: '1.jpg', alt: 'Sanjula, photo 1 of 8', caption: 'A little moment from the everyday' },
+      { src: '2.jpg', alt: 'Sanjula, photo 2 of 8', caption: 'A memory worth keeping' },
+      { src: '3.jpg', alt: 'Sanjula, photo 3 of 8', caption: 'One for the birthday album' },
+      { src: '4.jpg', alt: 'Sanjula, photo 4 of 8', caption: 'A lovely moment, just because' },
+      { src: '5.jpg', alt: 'Sanjula, photo 5 of 8', caption: 'A small snapshot of a good day' },
+      { src: '6.jpg', alt: 'Sanjula, photo 6 of 8', caption: 'More smiles for the collection' },
+      { src: '7.jpg', alt: 'Sanjula, photo 7 of 8', caption: 'A favorite kind of memory' },
+      { src: '8.png', alt: 'Sanjula, photo 8 of 8', caption: 'A bright day for a bright person ☀' }
+    ];
+    const mainPhoto = document.querySelector('#main-photo');
+    const caption = document.querySelector('#photo-caption');
+    const count = document.querySelector('#photo-count');
+    const thumbnails = document.querySelector('#thumbnails');
+    let current = 7;
+
+    photos.forEach((photo, index) => {
+      const thumb = document.createElement('button');
+      thumb.className = 'thumb';
+      thumb.type = 'button';
+      thumb.setAttribute('aria-label', `Show photo ${index + 1}`);
+      thumb.setAttribute('aria-current', String(index === current));
+      const image = document.createElement('img');
+      image.src = photo.src;
+      image.alt = '';
+      image.loading = 'lazy';
+      thumb.append(image);
+      thumb.addEventListener('click', () => showPhoto(index));
+      thumbnails.append(thumb);
+    });
+
+    function showPhoto(index) {
+      current = (index + photos.length) % photos.length;
+      const photo = photos[current];
+      mainPhoto.src = photo.src;
+      mainPhoto.alt = photo.alt;
+      caption.textContent = photo.caption;
+      count.textContent = `${current + 1} / ${photos.length}`;
+      [...thumbnails.children].forEach((thumb, thumbIndex) => {
+        thumb.setAttribute('aria-current', String(thumbIndex === current));
+      });
+    }
+    document.querySelector('#previous-photo').addEventListener('click', () => showPhoto(current - 1));
+    document.querySelector('#next-photo').addEventListener('click', () => showPhoto(current + 1));
+    document.querySelector('#jump-button').addEventListener('click', () => {
+      document.querySelector('#photo-gallery').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    const wishButton = document.querySelector('#wish-button');
+    const message = document.querySelector('#birthday-message');
+    wishButton.addEventListener('click', () => {
+      const opening = message.hidden;
+      message.hidden = !opening;
+      wishButton.setAttribute('aria-expanded', String(opening));
+      wishButton.textContent = opening ? 'Close your birthday wish' : 'Open your birthday wish';
+    });
+  </script>
+</body>
+</html>
